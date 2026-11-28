@@ -117,7 +117,18 @@
 
 .metadata-row {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.metadata-row span:first-child {
+    color: #92909e;
+    font-size: 15px;
+}
+
+.metadata-row span:last-child {
+    color: #fff;
+    font-size: 17px;
 }
 
 .film-metadata {
@@ -127,7 +138,8 @@
     padding: 24px;
     margin-top: 32px;
     gap: 12px;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     flex-direction: column;
 }
 
@@ -137,6 +149,7 @@
     margin-top: 0;
     color: #ffffff;
     font-size: 17px;
+    grid-column: 1 / -1;
     font-weight: 600;
 }
 
