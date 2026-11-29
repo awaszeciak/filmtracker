@@ -62,7 +62,7 @@ a REST API and a React-based user interface.
 Detailed movie view including a plot summary,
 director, cast, genres and runtime.
 
-![Movie Details](screenshots/details.png)
+![Movie Details](screenshots/details.jpg)
 
 ## Credits & Attribution
 
