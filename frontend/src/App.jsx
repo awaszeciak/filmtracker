@@ -10,6 +10,7 @@ import Search from './pages/Search'
 import Stats from './pages/Stats'
 import FilmDetail from './pages/FilmDetail'
 import Login from './pages/Login'
+import Register from './pages/Register'
 
 function App() {
   return(
@@ -26,6 +27,7 @@ function App() {
           <Route path="/stats" element={<Stats />} />
           <Route path="/films/:id" element={<FilmDetail />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register/>}></Route>
         </Routes>
       </main>
     </div>
