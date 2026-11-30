@@ -9,6 +9,7 @@ import Favourites from './pages/Favourites'
 import Search from './pages/Search'
 import Stats from './pages/Stats'
 import FilmDetail from './pages/FilmDetail'
+import Login from './pages/Login'
 
 function App() {
   return(
@@ -24,6 +25,7 @@ function App() {
           <Route path="/search" element={<Search />} />
           <Route path="/stats" element={<Stats />} />
           <Route path="/films/:id" element={<FilmDetail />} />
+          <Route path="/login" element={<Login />} />
         </Routes>
       </main>
     </div>

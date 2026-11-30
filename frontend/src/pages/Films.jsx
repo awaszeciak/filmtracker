@@ -12,19 +12,25 @@ function Films() {
 
 
     return (
-        <div className="films-grid">
-            {films.map( film => (
-                <Link to={`/films/${film.id}`} className="film-card" key={film.id}>
-                    <img src={film.poster_url} alt={film.title} />
-                    <h3>{film.title}</h3>
-                    <div className='film-card-info'>
-                        <span>{film.year}</span>
-                        <span className='film-card-director'>
-                            {film.directors.join(', ')}
-                        </span>
-                    </div>
-                </Link>
-            ))}
+        <div className="films-page">
+            <div className="films-header">
+                <h1>Odkrywaj filmy</h1>
+                <p>Przeglądaj filmy i twórz własną kolekcję</p>
+            </div>
+            <div className="films-grid">
+                {films.map( film => (
+                    <Link to={`/films/${film.id}`} className="film-card" key={film.id}>
+                        <img src={film.poster_url} alt={film.title} />
+                        <h3>{film.title}</h3>
+                        <div className='film-card-info'>
+                            <span>{film.year}</span>
+                            <span className='film-card-director'>
+                                {film.directors.join(', ')}
+                            </span>
+                        </div>
+                    </Link>
+                ))}
+            </div>
         </div>
     )
 }
