@@ -6,14 +6,74 @@ import './FilmDetail.css'
 function FilmDetail() {
     const {id} = useParams()
     const [film, setFilm] = useState(null)
+    const [userRating, setUserRating] = useState(null)
+    const [ratingLoading, setRatingLoading] = useState(true)
+    const [selectedRating, setSelectedRating] = useState(0)
+
+    const handleRating = () => {
+        if (selectedRating === 0) {
+            return
+        }
+
+        const method = userRating === null ? "POST" : "PUT"
+        fetch(`http://localhost:8000/films/${id}/rating`, {
+            method: method,
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                wartosc: selectedRating
+            })
+
+        }).then(response => {
+            if (!response.ok) {
+                throw new Error("Nie udało się zapisać oceny")
+            }
+            return response.json()
+        }).then(data => {
+            setUserRating(data)
+            fetchFilm()
+            setSelectedRating(data.wartosc)
+        }).catch(
+            error => console.error("Błąd zapisywania oceny:", error)
+        )
+   
+
+    }
+
+    const fetchFilm = () => {
+        fetch(`http://localhost:8000/films/${id}`)
+            .then(response => response.json())
+            .then(data => setFilm(data))
+            .catch(error => console.error('Błąd pobierania filmu: ', error))
+    }
 
     useEffect(()=>{
-        fetch(`http://127.0.0.1:8000/films/${id}`).then(response => response.json()).then(data => setFilm(data)).catch(error => console.error('Błąd pobierania filmów: ', error));
+       fetchFilm()
+    }, [id])
+
+    useEffect(()=>{
+        setRatingLoading(true)
+        setUserRating(null)
+        fetch(`http://localhost:8000/films/${id}/rating`, {
+            credentials: 'include'
+        }).then(response => {
+            if (response.ok) {
+                return response.json().then(data => {
+                    setUserRating(data)
+                    setSelectedRating(Number(data.wartosc))
+                })
+            } else if (response.status === 404) {
+                setUserRating(null)
+                setSelectedRating(0)
+            }
+        }).catch(error => console.error("Błąd pobierania oceny:", error)).finally(() => setRatingLoading(false))
     }, [id])
 
     if (film == null) {
-        return <p>Ładowanie filmu...</p>
-    }
+    return <p>Ładowanie filmu...</p>
+}
 
     return(
         <div className="film-detail">
@@ -64,6 +124,17 @@ function FilmDetail() {
                         )}
                     </div>
 
+
+                    <div className="rating-selector">
+                        {[1,2,3,4,5,6,7,8,9,10].map(value => (
+                            <button key={value} onClick={() => setSelectedRating(value)}>
+                                <Star color={value <= selectedRating ? "#FFAA00" : "#888"} fill={value <= selectedRating ? "#FFAA00" : "none" }/>
+                            </button>
+                        ))}
+                    </div>
+                    <button onClick={handleRating}>
+                        Zapisz ocenę
+                    </button>
 
                 </div>
        

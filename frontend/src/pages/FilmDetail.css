@@ -158,3 +158,56 @@
     width: 100%;
     margin: 0 auto;
 }
+
+.rating-selector {
+    display:flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.rating-selector button {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease;
+}
+
+.rating-selector button:hover {
+    transform: scale(1.2);
+}
+
+.rating-selector button:focus-visible {
+    outline: 2px solid #FFAA00;
+    border-radius: 6px;
+}
+
+.rating-selector svg {
+    width: 25px;
+    height: 25px;
+    transition: color 0.15s ease, fill 0.15 ease;
+}
+
+
+.film-info > button {
+    background-color: #39245E;
+    color: white;
+    border: 1px solid #553787;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.film-info >button:hover {
+    background-color: #50317F;
+}
+
+.film-info > button:active {
+    transform: scale(0.97);
+}
