@@ -7,7 +7,7 @@ export function AuthProvider({children}) {
     useEffect(() => {
         async function checkAuth() {
             try {
-                const response = await fetch("http://localhost:8001/auth/me", {"credentials": "include"})
+                const response = await fetch("http://localhost:8000/auth/me", {"credentials": "include"})
                 if (response.ok) {
                     const userData = await response.json();
                     setCurrentUser(userData);

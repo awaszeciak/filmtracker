@@ -7,7 +7,7 @@ function Films() {
     const [films, setFilms] = useState([])
 
     useEffect(() => {
-        fetch('http://127.0.0.1:8001/films').then(response => response.json()).then(data => setFilms(data)).catch(error => console.error('Błąd pobierania filmów: ', error));
+        fetch('http://127.0.0.1:8000/films').then(response => response.json()).then(data => setFilms(data)).catch(error => console.error('Błąd pobierania filmów: ', error));
     }, [])
 
 

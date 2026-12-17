@@ -21,7 +21,7 @@ function Register() {
         
         try {
             const config = {"method": "POST", "headers": {"Content-Type": "application/json"}, "body": JSON.stringify({username, email, password})}
-            const response = await fetch("http://localhost:8001/auth/register", config);
+            const response = await fetch("http://localhost:8000/auth/register", config);
 
             if (response.ok) {
                 navigate("/login");

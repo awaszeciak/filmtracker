@@ -17,13 +17,13 @@ function Login() {
         setError("");
         const config = {"method": "POST", "headers": {"Content-Type": "application/json"}, "body": JSON.stringify({"email": email, "password": password}), "credentials": "include"}
         try {
-            const loginResponse = await fetch("http://localhost:8001/auth/login", config);
+            const loginResponse = await fetch("http://localhost:8000/auth/login", config);
             if (!loginResponse.ok) {
                 setError("Nieprawidłowy e-mail lub hasło")
                 return;
             }
 
-            const userResponse = await fetch("http://localhost:8001/auth/me", {"credentials": "include"});
+            const userResponse = await fetch("http://localhost:8000/auth/me", {"credentials": "include"});
             
             if (!userResponse.ok) {
                 setError("Nie udało się pobrać danych użytkownika");

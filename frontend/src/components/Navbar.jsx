@@ -13,7 +13,7 @@ function Navbar() {
     async function handleLogout() {
         try {
             const config = {"method": "POST", "credentials": "include"}
-            const response = await fetch("http://localhost:8001/auth/logout", config);
+            const response = await fetch("http://localhost:8000/auth/logout", config);
 
             if (response.ok) {
                 setCurrentUser(null);
