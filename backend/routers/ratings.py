@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from sqlalchemy import select
+from sqlalchemy import func, select
 from backend.database import get_db
 from backend.models import Rating, Film, User
 from backend.schemas.rating import RatingCreate, RatingResponse

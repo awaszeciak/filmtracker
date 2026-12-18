@@ -17,6 +17,27 @@ def get_films(db: Session = Depends(get_db)):
     return films
 
 
+@router.get("/films/top-rated")
+def get_top_rated_films(db: Session = Depends(get_db)):
+    stmt = select(Film, func.avg(Rating.wartosc)).join(Rating, Film.id_filmu == Rating.id_filmu).group_by(Film.id_filmu).order_by(func.avg(Rating.wartosc).desc()).limit(5)
+
+    result = db.execute(stmt).all()
+
+    films = []
+
+    for film, average_rating in result:
+        films.append({
+            "id_filmu": film.id_filmu,
+            "tytul": film.tytul,
+            "rok_produkcji": film.rok_produkcji,
+            "plakat_url": film.plakat_url,
+            "average_rating": average_rating
+        })
+
+    return films
+    
+
+
 @router.get("/films/{id}", response_model=FilmDetail)
 def get_film(id: int, db: Session = Depends(get_db)):
     stmt = select(Film).where(Film.id_filmu == id)
