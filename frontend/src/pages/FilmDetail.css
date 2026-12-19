@@ -211,3 +211,65 @@
 .film-info > button:active {
     transform: scale(0.97);
 }
+
+.film-heading {
+    width: 100%;
+}
+
+.film-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.film-director {
+    color: #A5A3B0;
+}
+
+.favorite-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background-color: #282630;
+    border: 1px solid #3B3748;
+    border-radius: 10px;
+    color: #A5A3B0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.favorite-button svg {
+    width: 22px;
+    height: 22px;
+}
+
+.favorite-button:hover {
+    background-color: #39245E;
+    border-color: #553787;
+    color: #C4A5FF;
+}
+
+.favorite-button.active {
+    background-color: #39245E;
+    border-color: #553787;
+    color: #C4A5FF;
+}
+
+.favorite-button:active {
+    transform: scale(0.95);
+}
+
+.favorite-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.favorite-button:focus-visible {
+    outline: 2px solid #C4A5FF;
+    outline-offset: 3px;
+}

@@ -64,15 +64,25 @@
 
 .films-header {
     margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom:  1px solid #302D3C;
 }
 
 .films-header h1 {
     font-size: 32px;
     font-weight: 700;
-    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 12px;
 }
 
 .films-header p {
     color: #9994B0;
-    margin-bottom: 14px;
+    font-size: 15px;
+    margin: 0;
+}
+
+.films-header h1 svg {
+    color: #A675FF;
 }

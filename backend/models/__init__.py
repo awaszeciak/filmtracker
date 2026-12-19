@@ -6,3 +6,5 @@ from .rating import Rating
 from .film_director import FilmDirector
 from .director import Director
 from .user import User
+from .film_list import FilmList
+from .list import List

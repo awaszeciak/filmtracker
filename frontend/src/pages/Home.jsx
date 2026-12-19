@@ -1,6 +1,6 @@
 import './Home.css'
 import { Link } from 'react-router-dom'
-import { Film, List, Star, LogIn } from 'lucide-react'
+import { Film, List, Star, LogIn, TrendingUp} from 'lucide-react'
 import { useState, useEffect, useContext} from 'react'
 import AuthContext from '../context/AuthContext'
 
@@ -24,8 +24,15 @@ function Home() {
     return (
     <div className="home-page">
         <section className="home-hero">
-            <h1>Twój świat filmów w jednym miejscu.</h1>
-            <p>Wszystkie Twoje ulubione filmy, oceny i listy.</p>
+            <span className='hero-eyebrow'>TWÓJ FILMOWY ŚWIAT</span>
+
+            <h1>
+                Każdy film to historia.<br />
+                Stwórz swoją kolekcję.
+            </h1>
+
+            <p>Odkrywaj, oceniaj i zapisuj ulubione filmy.</p>
+
             <div className="hero-actions">
                 <Link className="hero-primary" to="/films"><Film size={18}/>Przeglądaj filmy</Link>
                 {currentUser ? (
@@ -38,20 +45,26 @@ function Home() {
                     </Link>
                 )}
             </div>
+            <Film className='hero-decoration' size={260} aria-hidden="true"/>
         </section>
 
         <section className='home-top-rated'>
-            <h2>Najwyżej oceniane filmy</h2>
+            <h2>
+                <TrendingUp size={26} />
+                Najwyżej oceniane filmy
+            </h2>
 
             <div className='home-film-grid'>
                 {topRatedFilms.map(film => (
                     <Link className='home-film-card' key={film.id_filmu} to={`/films/${film.id_filmu}`}>
                         <h3>{film.tytul}</h3>
                         <img src={film.plakat_url} alt={film.tytul}/>
-                        <p>{film.rok_produkcji}</p>
-                        <div className='home-film-rating'>
-                            <Star size={16} />
-                            {film.average_rating.toFixed(1)}
+                        <div className='home-film-info'>
+                            <p>{film.rok_produkcji}</p>
+                            <div className='home-film-rating'>
+                                <Star size={16} />
+                                {film.average_rating.toFixed(1)}
+                            </div>
                         </div>
                     </Link>
                 ))}

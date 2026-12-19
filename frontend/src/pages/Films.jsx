@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import './Films.css'
 import { Link } from 'react-router-dom'
+import { Clapperboard } from 'lucide-react'
 
 function Films() {
 
@@ -14,7 +15,10 @@ function Films() {
     return (
         <div className="films-page">
             <div className="films-header">
-                <h1>Odkrywaj filmy</h1>
+                <h1>
+                    <Clapperboard size={30} />
+                    Odkrywaj filmy
+                </h1>
                 <p>Przeglądaj filmy i twórz własną kolekcję</p>
             </div>
             <div className="films-grid">
