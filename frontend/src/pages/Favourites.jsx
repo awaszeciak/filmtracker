@@ -68,11 +68,34 @@ function Favourites() {
     }
 
     if (!currentUser) {
-        return <p>Zaloguj się, aby zobaczyć ulubione filmy.</p>
-    }
+        return (
+            <div className='favourites-page'>
+                <div className='favourites-header'>
+                    <div className='favourites-heading'>
+                        <h1>
+                            <Heart size={30} />
+                            Ulubione filmy
+                        </h1>
+                        <p>Twoja osobista kolekcja filmów.</p>
+                    </div>
+                </div>
 
-    if (films.length === 0) {
-        return <p>Nie masz jeszcze ulubionych filmów.</p>
+                <div className='favourites-empty'>
+                    <div className='favourites-empty-icon'>
+                        <Heart size={36} />
+                    </div>
+
+                    <h2>Stwórz swoją kolekcję ulubionych filmów</h2>
+
+                    <p>
+                        Zaloguj się, aby zapisywać ulubione filmy i wracać do nich w dowolnym momencie.
+                    </p>
+
+                    <Link to="/login">Zaloguj się</Link>
+                </div>
+
+            </div>
+        )
     }
 
     return (
@@ -91,6 +114,24 @@ function Favourites() {
                     <p>Ulubione filmy</p>
                 </div>
             </div>
+
+            {films.length === 0 && (
+                <div className='favourites-empty'>
+                    <div className='favourites-empty-icon'>
+                        <Heart size={36} />
+                    </div>
+
+                    <h2>Nie masz jeszcze ulubionych filmów.</h2>
+
+                    <p>
+                        Odkrywaj filmy i dodawaj je do swojej kolekcji, klikając serduszko.
+                    </p>
+
+                    <Link to="/films">Przeglądaj filmy</Link>
+                </div>
+
+
+            )}
 
             <div className='favourites-grid'>
                 {films.map(film => (
