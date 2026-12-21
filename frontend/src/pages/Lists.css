@@ -1,0 +1,228 @@
+.lists-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 40px;
+}   
+
+.lists-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #302D3C;
+}
+
+.lists-heading h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 32px;
+    margin: 0 0 8px;
+}
+
+.lists-heading h1 svg {
+    color: #A675FF;
+}
+
+.lists-heading p {
+    color: #9994B0;
+    margin: 0;
+}
+
+.lists-counter {
+    background: #242038;
+    border: 1px solid #392F50;
+    border-radius: 12px;
+    padding: 12px 24px;
+    text-align: center;
+    min-width: 100px;
+}
+
+.lists-counter span {
+    color: #A675FF;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.lists-counter p {
+    color: #9994B0;
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+
+.create-list-panel {
+    background-color: #191821;
+    border: 1px solid #302D3C;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+}
+
+.create-list-panel h2 {
+    font-size: 18px;
+    margin: 0 0 16px;
+}
+
+.create-list-form {
+    display: flex;
+    gap: 12px;
+}
+
+.create-list-form input {
+    flex: 1;
+    min-width: 0;
+    background: #111019;
+    border: 1px solid #393449;
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #FFFFFF;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.create-list-form input::placeholder {
+    color: #9994B0;
+}
+
+.create-list-form input:focus {
+    border-color: #A675FF;
+}
+
+.create-list-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #8655F7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s
+}
+
+.create-list-form button:hover:not(:disabled) {
+    background: #996DFF;
+}
+
+.create-list-form button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+.lists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.list-card {
+    display: flex;
+    flex-direction: column;
+    background: #191821;
+    border: 1px solid #302D3C;
+    border-radius: 16px;
+    padding: 24px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.list-card:hover {
+    transform: translateY(-4px);
+    border-color: #8655F7;
+    box-shadow: 0 8px 24px rgba(134, 85, 247, 0.15);
+}
+
+.list-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: #39245E;
+    color: #A675FF;
+    border-radius: 12px;
+    margin-bottom: 20px;
+
+}
+
+.list-card h3 {
+    font-size: 19px;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.list-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.list-card-footer span {
+    font-size: 13px;
+    color: #9994B0;
+}
+
+.list-card-footer svg {
+    color: #A675FF;
+    flex-shrink: 0;
+}
+
+.lists-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+    background: #191821;
+    border: 1px solid #302D3C;
+    border-radius: 16px;
+    padding: 64px 24px;
+}
+
+.lists-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #39245E;
+    color: #A675FF;
+}
+
+.lists-empty h2 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.lists-empty p {
+    max-width: 450px;
+    color: #9994B0;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.lists-empty a {
+    background-color: #8655F7;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.lists-empty a:hover{
+    background-color: #996DFF;
+}
+

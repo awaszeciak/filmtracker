@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { useState, useEffect, useContext } from 'react'
-import { Star, Heart } from 'lucide-react'
+import { Star, Heart, ListPlus, ChevronDown, CheckCircle, Clock, Folder } from 'lucide-react'
 import './FilmDetail.css'
 import AuthContext from '../context/AuthContext'
 
@@ -13,6 +13,8 @@ function FilmDetail() {
     const [isFavorite, setIsFavorite] = useState(false);
     const [favoriteLoading, setFavoriteLoading] = useState(false);
     const { currentUser } = useContext(AuthContext)
+    const [lists, setLists] = useState([])
+    const [showList, setShowList] = useState(false)
 
     const handleRating = () => {
         if (selectedRating === 0) {
@@ -75,12 +77,65 @@ function FilmDetail() {
         }
     }
 
+    async function fetchLists() {
+        try {
+            const response = await fetch(
+                `http://localhost:8000/lists`, {
+                    "credentials": "include"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Failed to fetch lists");
+            }
+
+            const data = await response.json();
+            setLists(data);
+
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    async function toggleLists() {
+        if (!showList) {
+            await fetchLists()
+        }
+
+        setShowList(!showList)
+
+    }
+
+    async function addFilmToList(listId) {
+        try {
+            const response = await fetch(
+                `http://localhost:8000/lists/${listId}/films/${id}`, {
+                    "method": "POST",
+                    "credentials": "include"
+                }
+            );
+
+            if (response.status === 409) {
+                alert("Ten film znajduje się już na tej liście");
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Failed to add film to list");
+            }
+
+            setShowList(false);
+
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
     const fetchFavoriteStatus = async () => {
         try {
             const response = await fetch(
-                `http://localhost:8000/films/${id}/favorite`,
-                {
-                    credentials: "include"
+                `http://localhost:8000/films/${id}/favorite`, {
+                    "credentials": "include"
                 }
             );
 
@@ -149,17 +204,37 @@ function FilmDetail() {
                             <h1>{film.title}</h1>
 
                             {currentUser && (
-                                <button
-                                    className={`favorite-button ${isFavorite ? "active" : ""}`}
-                                    onClick={toggleFavorite}
-                                    disabled={favoriteLoading}
-                                    aria-label={isFavorite ? "Usuń z ulubionych" : "Dodaj do ulubionych"}
-                                >
-                                    <Heart
-                                        size={28}
-                                        fill={isFavorite ? "currentColor" : "none"}
-                                    />
-                                </button>
+                                <div className = 'film-title-actions'>
+                                    <button
+                                        className={`favorite-button ${isFavorite ? "active" : ""}`}
+                                        onClick={toggleFavorite}
+                                        disabled={favoriteLoading}
+                                        aria-label={isFavorite ? "Usuń z ulubionych" : "Dodaj do ulubionych"}
+                                    >
+                                        <Heart
+                                            size={28}
+                                            fill={isFavorite ? "currentColor" : "none"}
+                                        />
+                                    </button>
+                                    <div className='list-dropdown-container'>
+                                    <button className='add-to-list-button' type="button" onClick={toggleLists}>
+                                        <escape><ListPlus size={20}/></escape>
+                                        Dodaj do listy
+                                        <escape><ChevronDown size={16}/></escape>
+                                    </button>
+                                        {showList && (
+                                            <div className='list-dropdown'>
+                                                {lists.map(list => (
+                                                    <button className='list-dropdown-item' type='button' key={list.id_listy} onClick={() => addFilmToList(list.id_listy)}>
+                                                        {list.typ === 'obejrzane' ? (<CheckCircle size={18}/>) : list.typ === 'do_obejrzenia' ? (<Clock size={18}/>) : (<Folder size={18} />)}
+                                                        
+                                                        {list.nazwa}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
                             )}
                         </div>
 

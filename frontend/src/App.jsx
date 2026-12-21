@@ -11,6 +11,7 @@ import Stats from './pages/Stats'
 import FilmDetail from './pages/FilmDetail'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import ListDetail from './pages/ListDetail'
 
 function App() {
   return(
@@ -28,6 +29,7 @@ function App() {
           <Route path="/films/:id" element={<FilmDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register/>}></Route>
+          <Route path="/lists/:id" element={<ListDetail/>} />
         </Routes>
       </main>
     </div>

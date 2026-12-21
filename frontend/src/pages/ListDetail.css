@@ -1,0 +1,258 @@
+.list-detail-page {
+    max-width: 1400px;
+    padding: 0 40px 40px;
+    margin: 0 auto;
+}
+
+.list-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #A675FF;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.list-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #302D3C;
+}
+
+.list-detail-heading h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 32px;
+    margin: 0 0 8px;
+}
+
+.list-detail-heading h1 svg {
+    color: #A675FF;
+    flex-shrink: 0;
+}
+
+.list-detail-heading p {
+    margin: 0;
+    color: #9994B0;
+}
+
+.list-detail-actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.list-action-button, .list-delete-button, .list-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+
+.list-action-button {
+    background-color: #242038;
+    color: #A675FF;
+    border: 1px solid #392F50;
+}
+
+
+.list-delete-button {
+    background-color: transparent;
+    color: #F87171;
+    border: 1px solid #663740;
+}
+
+.list-save-button {
+    background-color: #8655F7;
+    color: white;
+    border: transparent 1px solid;
+}
+
+.list-action-button:hover {
+    background-color: #39245E;
+}
+
+.list-delete-button:hover {
+    background-color: rgba(249, 113, 113, 0.1);
+    border: solid 1px #F87171;
+}
+
+.list-save-button:hover:not(:disabled) {
+    background-color: #996DFF;
+}
+
+.list-save-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.list-back-link:hover {
+    color: #996DFF;
+}
+
+.list-edit-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+
+.list-edit-form input {
+    background-color: #111019;
+    border: 1px solid #393449;
+    border-radius: 8px;
+    color: white;
+    padding: 10px 14px;
+    font-size: 18px;
+    outline: none;
+    max-width: 100%;
+    width: 450px;
+}
+
+
+.list-edit-form input:focus {
+    border-color: #A675FF;
+
+}
+
+.list-films-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+}
+
+.list-film-item {
+    position: relative;
+    min-width: 0;
+}
+
+
+.list-film-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s;
+}
+
+.list-film-card img {
+    display: block;
+    aspect-ratio: 2 / 3;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: box-shadow 0.2s;
+}
+
+
+.list-film-card:hover {
+    transform: translateY(-4px)
+}
+
+.list-film-card:hover img {
+    box-shadow: 0 8px 24px rgba(134, 85, 247, 0.25);
+}
+
+.list-film-card h3 {
+    font-size: 16px;
+    margin: 12px 0 4px;
+}
+
+.list-film-card p {
+    font-size: 14px;
+    color: #9994B0;
+    margin: 0;
+}
+
+.list-remove-film-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 38px;
+    width: 38px;
+    background-color: rgba(17, 16, 25, 0.85);
+    border: 1px solid #393449;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+
+.list-remove-film-button:hover {
+    background-color: #663740;
+    color: #F87171;
+}
+
+
+.list-detail-empty {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    gap: 16px;
+    background-color: #191821;
+    border-radius: 16px;
+    padding: 64px 24px;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #302D3C;
+}   
+
+
+.list-detail-empty-icon {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #39245E;
+    color: #A675FF;
+    align-items: center;
+    width: 80px;
+    height: 80px;;
+}
+
+.list-detail-empty h2 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.list-detail-empty p {
+    color: #9994B0;
+    max-width: 450px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.list-detail-empty a {
+    background-color: #8655F7;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+.list-detail-empty a:hover {
+    background-color: #996DFF;
+}
